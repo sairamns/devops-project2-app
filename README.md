@@ -36,6 +36,9 @@ Browser → NGINX → FastAPI → PostgreSQL
 - [x] NGINX installed and configured to serve frontend files.
 - [x] NGINX reverse proxy configured for `/api/` requests.
 - [x] End-to-end application tested successfully in the browser.
+- [x] FastAPI configured as a systemd service.
+- [x] Backend enabled to start automatically at boot.
+- [x] Backend tested directly and through the NGINX reverse proxy.
 
 ## Security Notes
 
@@ -47,7 +50,6 @@ Browser → NGINX → FastAPI → PostgreSQL
 
 ## Remaining Phase 0 Tasks
 
-- [ ] Configure FastAPI as a persistent systemd service.
 - [ ] Refresh and verify `backend/requirements.txt`.
 - [ ] Review `.gitignore` and confirm no secrets are tracked.
 - [ ] Review the project and commit the Phase 0 implementation.
