@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Product Management</h1>
+        <p>Project 2 — Enterprise DevOps Platform</p>
+    </header>
+
+    <main class="container">
+        <section class="summary">
+            <h2>Product Inventory</h2>
+            <p>Products loaded from the PostgreSQL database through FastAPI.</p>
+        </section>
+
+        <section class="products-section">
+            <div class="section-heading">
+                <h2>Available Products</h2>
+                <button id="refresh-btn">Refresh Products</button>
+            </div>
+
+            <p id="status" role="status">Loading products...</p>
+            <div id="products-container" class="products-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Three-Tier Application | NGINX + FastAPI + PostgreSQL</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
