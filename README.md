@@ -70,5 +70,43 @@ Browser → NGINX → FastAPI → PostgreSQL
 
 ## Current Status
 
-**Phase 0:** Frontend, NGINX, FastAPI, and PostgreSQL integration implemented and tested. Remaining work includes persistent backend service configuration, dependency verification, Git review, and documentation.
+**Phase 0:** Frontend, NGINX, FastAPI, and PostgreSQL integration implemented and tested. FastAPI is managed by systemd, dependencies are documented, Git security checks have passed, and daily development operations are documented.
+
+## Daily Development Operations
+
+### Start of Day
+
+1. Start the EC2 development instance in the AWS console.
+2. Confirm the instance is running and note its current public IP address.
+3. Connect using VS Code Remote-SSH.
+4. Check the application services:
+
+   ```bash
+   sudo systemctl status postgresql --no-pager
+   sudo systemctl status nginx --no-pager
+   sudo systemctl status project2-backend --no-pager
+   ```
+
+5. Test the application:
+
+   ```bash
+   curl -i http://127.0.0.1:8000/health
+   curl -i http://127.0.0.1/api/products
+   ```
+
+### End of Day
+
+1. Save all project files.
+2. Review Git changes and commit completed work when appropriate.
+3. Confirm no required tasks or processes are still running.
+4. Stop the EC2 instance through the AWS console.
+5. Remember that stopping EC2 does not delete its EBS volume; storage charges may continue.
+
+### Troubleshooting
+
+- Check backend status: `sudo systemctl status project2-backend`
+- Inspect backend logs: `sudo journalctl -u project2-backend -n 50 --no-pager`
+- Check NGINX configuration: `sudo nginx -t`
+- Check listening ports: `sudo ss -ltnp`
+- Check recent NGINX errors: `sudo tail -n 50 /var/log/nginx/error.log`
 
