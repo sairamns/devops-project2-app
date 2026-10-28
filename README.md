@@ -47,13 +47,55 @@ Browser → NGINX → FastAPI → PostgreSQL
 - PostgreSQL is accessed locally; its port should not be exposed publicly.
 - FastAPI listens on `127.0.0.1:8000` behind NGINX.
 - The development frontend currently uses HTTP. HTTPS will be addressed in a later deployment stage.
+## Phase 1 — Docker Containerization
+
+### Docker Implementation
+
+- [x] Docker Engine installed and verified.
+- [x] Docker Compose plugin installed and verified.
+- [x] Backend Dockerfile created.
+- [x] `.dockerignore` created.
+- [x] Backend image built as `project2-backend:1.0`.
+- [x] Backend container started successfully.
+- [x] `/health` returned HTTP 200.
+- [x] `/api/products` returned all three PostgreSQL records.
+- [x] Container resource usage inspected.
+- [x] Container published on `127.0.0.1:8080` for local testing.
+
+### Docker Configuration
+
+- Dockerfile: `backend/Dockerfile`
+- Build exclusions: `backend/.dockerignore`
+- Base image: `python:3.12-slim`
+- Container name: `project2-backend`
+- Image tag: `project2-backend:1.0`
+- Container port: `8000`
+- Host port: `8080`, bound to EC2 loopback only.
+
+The Docker image contains the Python runtime, application dependencies, and FastAPI application code. Database configuration is supplied at runtime through `backend/.env.docker` and is not copied into the image.
+
+### Container-to-Database Connectivity
+
+- PostgreSQL runs on the EC2 host.
+- Docker bridge gateway: `172.17.0.1`.
+- PostgreSQL listens on `127.0.0.1` and `172.17.0.1`.
+- The container reaches the host using `host.docker.internal`.
+- The Docker bridge authentication rule restricts database access to `project2db` and `project2app`, using SCRAM-SHA-256.
+- PostgreSQL port `5432` must remain closed to public inbound traffic.
+
+### Build and Validation Commands
+
+Build the image:
+
+```bash
+sudo docker build -t project2-backend:1.0 ./backend
 
 ## Remaining Phase 0 Tasks
 
-- [ ] Refresh and verify `backend/requirements.txt`.
-- [ ] Review `.gitignore` and confirm no secrets are tracked.
-- [ ] Review the project and commit the Phase 0 implementation.
-- [ ] Document startup, validation, and AWS end-of-day cleanup procedures.
+- [x ] Refresh and verify `backend/requirements.txt`.
+- [ x] Review `.gitignore` and confirm no secrets are tracked.
+- [ x] Review the project and commit the Phase 0 implementation.
+- [x ] Document startup, validation, and AWS end-of-day cleanup procedures.
 
 ## Planned Project Phases
 
@@ -70,8 +112,9 @@ Browser → NGINX → FastAPI → PostgreSQL
 
 ## Current Status
 
-**Phase 0:** Frontend, NGINX, FastAPI, and PostgreSQL integration implemented and tested. FastAPI is managed by systemd, dependencies are documented, Git security checks have passed, and daily development operations are documented.
+**Phase 0:** Frontend, NGINX, FastAPI, and PostgreSQL integration implemented and tested. FastAPI is managed by systemd.
 
+**Phase 1:** The FastAPI backend image has been built and tested in a Docker container. Both `/health` and `/api/products` returned HTTP 200, including all three PostgreSQL records. Docker-to-host database connectivity has been verified. Docker Compose orchestration remains to be implemented.
 ## Daily Development Operations
 
 ### Start of Day
