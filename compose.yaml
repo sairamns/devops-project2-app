@@ -1,0 +1,21 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    image: project2-backend:1.0
+    container_name: project2-backend
+
+    ports:
+      - "127.0.0.1:8080:8000"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    env_file:
+      - ./backend/.env.docker
+
+    restart: unless-stopped
+

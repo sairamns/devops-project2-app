@@ -152,4 +152,21 @@ sudo docker build -t project2-backend:1.0 ./backend
 - Check NGINX configuration: `sudo nginx -t`
 - Check listening ports: `sudo ss -ltnp`
 - Check recent NGINX errors: `sudo tail -n 50 /var/log/nginx/error.log`
+cat <<'EOF' >> README.md
 
+## Docker Compose Deployment
+
+The backend is deployed using Docker Compose.
+
+### Architecture
+
+- FastAPI backend runs inside the `project2-backend` container.
+- PostgreSQL runs directly on the EC2 Ubuntu host.
+- Docker Compose creates an isolated bridge network.
+- The backend connects to PostgreSQL using `host.docker.internal`.
+- The backend is published on `127.0.0.1:8080`, so it is not directly exposed publicly.
+
+### Start the application
+
+```bash
+sudo docker compose up -d --build
