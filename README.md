@@ -519,4 +519,4 @@ The frontend and backend run in separate Docker containers orchestrated using Do
 
 Frontend access, API requests, database connectivity, and container restart behaviour have been validated.
 
-The next major implementation stage is Terraform-based AWS networking, followed by Amazon EKS deployment.
+The next major implementation stage is Terraform-based AWS networking, followed by Amazon EKS deployment..
