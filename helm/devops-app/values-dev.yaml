@@ -1,0 +1,13 @@
+frontend:
+  replicaCount: 2
+
+  service:
+    type: ClusterIP
+    port: 80
+
+backend:
+  replicaCount: 1
+
+  service:
+    type: ClusterIP
+    port: 8000

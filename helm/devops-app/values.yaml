@@ -1,0 +1,50 @@
+frontend:
+  replicaCount: 1
+
+  image:
+    repository: 736467843327.dkr.ecr.us-east-1.amazonaws.com/dev-devops-frontend
+    tag: "1.0"
+    pullPolicy: Always
+
+  containerPort: 80
+
+  service:
+    type: LoadBalancer
+    port: 80
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+
+backend:
+  replicaCount: 1
+
+  image:
+    repository: 736467843327.dkr.ecr.us-east-1.amazonaws.com/dev-devops-backend
+    tag: "1.0"
+    pullPolicy: Always
+
+  containerPort: 8000
+
+  service:
+    type: ClusterIP
+    port: 8000
+
+  database:
+    host: dev-postgres-db.cudy04sa8y8j.us-east-1.rds.amazonaws.com
+    port: "5432"
+    name: devopsdb
+    existingSecret: backend-db-secret
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi

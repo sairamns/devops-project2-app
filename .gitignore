@@ -6,3 +6,5 @@ __pycache__/
 !.env.example
 .pytest_cache/
 k8s/backend-secret.yaml
+k8s/backend-secret*.yaml
+Jenkinsfile.backup
